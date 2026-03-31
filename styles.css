@@ -1,0 +1,507 @@
+/* =======================================
+   CSS RESET & VARIABLES
+   ======================================= */
+:root {
+    --bg-color: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.3);
+    --glow-color: rgba(255, 255, 255, 0.05);
+    
+    --font-sans: 'Inter', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+    --spacing-xxl: 12rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body.light-mode {
+    --bg-color: #ffffff;
+    --text-primary: #050505;
+    background-color: var(--bg-color);
+    overflow: hidden; /* Prevent scroll during loader */
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 1.5s cubic-bezier(0.76, 0, 0.24, 1), 
+                color 1s ease;
+}
+
+/* Lenis smooth scrolling reset */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+/* =======================================
+   INTRO LOADER
+   ======================================= */
+#intro-loader {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: #ffffff;
+    color: #000000;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.2s cubic-bezier(0.76, 0, 0.24, 1), visibility 1.2s;
+}
+
+.loader-text {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: loaderReveal 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.2s;
+}
+
+@keyframes loaderReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =======================================
+   PARTICLE CANVAS
+   ======================================= */
+#particle-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; 
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0; /* Hidden initially, fades in when dark mode hits */
+    transition: opacity 2s ease 1s;
+}
+
+body:not(.light-mode) #particle-canvas {
+    opacity: 1;
+}
+
+/* =======================================
+   LAYOUT SCENE SETUP
+   ======================================= */
+#scroll-container {
+    opacity: 0;
+    transition: opacity 1s ease 1.5s;
+    position: relative;
+    z-index: 10;
+}
+
+body:not(.light-mode) #scroll-container {
+    opacity: 1;
+}
+
+.scene {
+    padding: var(--spacing-lg) 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.scene.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* =======================================
+   TYPOGRAPHY & GLOBALS
+   ======================================= */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+}
+
+p, span, a {
+    color: var(--text-secondary);
+}
+
+a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--text-primary);
+}
+
+/* =======================================
+   HERO SECTION
+   ======================================= */
+#hero {
+    min-height: 100vh;
+    padding-top: 15vh;
+    justify-content: flex-start;
+    position: relative;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    width: 100%;
+}
+
+.hero-left {
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.hero-name {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: var(--spacing-xs) 0;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+.hero-main-text {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.4;
+}
+.hero-sub-text {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.hero-label span {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.hero-project-box {
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-md);
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 4px;
+    max-width: 300px;
+    transition: all 0.4s ease;
+    cursor: default;
+}
+
+.hero-project-box:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 20px var(--glow-color);
+    transform: translateY(-5px);
+}
+
+.project-box-header {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: var(--spacing-sm);
+}
+
+.box-title {
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.box-tech {
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.box-link {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    display: inline-block;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+.box-link:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-color);
+    border-color: var(--text-primary);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: var(--spacing-xl);
+    left: 5vw;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.scroll-indicator span {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+}
+.scroll-indicator .line {
+    width: 60px;
+    height: 1px;
+    background-color: var(--border-hover);
+    transform-origin: left;
+    animation: scaleLine 2s infinite ease-in-out;
+}
+
+@keyframes scaleLine {
+    0% { transform: scaleX(0); }
+    50% { transform: scaleX(1); }
+    100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* (Intro layout moved to hero section) */
+
+/* =======================================
+   CORE FOCUS
+   ======================================= */
+.focus-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.focus-item {
+    display: flex;
+    align-items: baseline;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color 0.4s ease;
+}
+
+.focus-item:hover {
+    border-color: var(--border-hover);
+}
+
+.focus-num {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--text-secondary);
+    flex: 0 0 80px;
+}
+
+.focus-text h3 {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+    transition: transform 0.4s ease;
+}
+
+.focus-text p {
+    font-size: 0.9rem;
+}
+
+.focus-item:hover .focus-text h3 {
+    transform: translateX(10px);
+}
+
+/* =======================================
+   SELECTED WORKS
+   ======================================= */
+.works-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.work-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.work-item:hover {
+    border-color: var(--border-hover);
+    background: rgba(255, 255, 255, 0.02);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.work-info h3 {
+    font-size: clamp(1.2rem, 2vw, 1.8rem);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.work-info p {
+    font-size: 0.95rem;
+}
+
+.work-year {
+    font-family: var(--font-heading);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* =======================================
+   SKILLS FRAMES
+   ======================================= */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.skill-frame {
+    border: 1px solid var(--border-color);
+    padding: var(--spacing-lg) var(--spacing-md);
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.skill-frame:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 20px var(--glow-color);
+}
+
+.skill-frame h4 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.skill-frame p {
+    font-size: 0.95rem;
+}
+
+/* =======================================
+   ABOUT
+   ======================================= */
+.about-text {
+    max-width: 700px;
+}
+
+.about-text p {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    line-height: 1.6;
+    margin-bottom: var(--spacing-md);
+    color: var(--text-secondary);
+}
+
+.about-text p:first-child {
+    color: var(--text-primary);
+}
+
+/* =======================================
+   CONTACT
+   ======================================= */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xxl);
+}
+
+.contact-link {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    color: var(--text-primary);
+    display: inline-block;
+    align-self: flex-start;
+    position: relative;
+    border: 1px solid transparent;
+    padding: 0.5rem 1.5rem;
+    margin-left: -1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.contact-link:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-color);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border-color);
+    padding-top: var(--spacing-md);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+}
+
+/* =======================================
+   RESPONSIVE
+   ======================================= */
+@media (max-width: 768px) {
+    :root {
+        --spacing-lg: 3rem;
+        --spacing-xl: 5rem;
+        --spacing-xxl: 8rem;
+    }
+
+    .hero-content {
+        flex-direction: column;
+    }
+    
+    .hero-project-box {
+        max-width: 100%;
+        width: 100%;
+    }
+    
+    .focus-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+    
+    .work-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) 0;
+    }
+}
